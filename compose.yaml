@@ -1,0 +1,24 @@
+name: workspace-webapp
+
+services:
+  al2023:
+    build:
+      context: .
+      dockerfile: ./local-setting/docker/Dockerfile
+    container_name: al2023
+    env_file:
+      - ./.env
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    image: al2023
+    networks:
+      - al2023-network
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - ./src/${PROJECT_NAME}/src/:/var/www/html/localhost/
+
+networks:
+  al2023-network:
+    name: al2023-network

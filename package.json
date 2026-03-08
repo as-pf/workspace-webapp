@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "dev": "node --env-file=./.env ./local-setting/node/exec.mjs",
+    "update": "ncu -i --format group"
+  },
+  "devDependencies": {
+    "browser-sync": "3.0.4",
+    "npm-check-updates": "19.6.3"
+  }
+}
