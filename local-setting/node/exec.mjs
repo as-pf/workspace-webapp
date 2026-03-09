@@ -4,6 +4,11 @@ import browserSync from "browser-sync";
 
 const PROJECT_NAME = process.env.PROJECT_NAME;
 
+if (!PROJECT_NAME) {
+  console.error("\x1b[31m[ERROR] PROJECT_NAMEを指定してください。\x1b[0m");
+  process.exit();
+}
+
 const dockerUp = () => {
   const execDockerUp = spawn("docker compose up -d --build", {
     shell: true,
